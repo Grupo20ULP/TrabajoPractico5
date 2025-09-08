@@ -102,14 +102,21 @@ public class AgregarCiudades extends javax.swing.JInternalFrame {
 
     private void jbGuardarCiudadActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jbGuardarCiudadActionPerformed
         // TODO add your handling code here:
-        String nuevaCiudad = jtfCiudad.getText();
-        if (nuevaCiudad.isEmpty()) {
-            JOptionPane.showMessageDialog(this,"No puede estar vacio");
+        String nuevaCiudad = jtfCiudad.getText().trim();
+
+    if (nuevaCiudad.isEmpty()) {
+        JOptionPane.showMessageDialog(this, "No puede estar vacío");
+    } else {
+        // Intentar agregar al TreeSet
+        boolean agregado = AccesoDatos.DirectorioTelefonico.CIUDADES.add(nuevaCiudad);
+
+        if (agregado) {
+            JOptionPane.showMessageDialog(this, "Se agregó la ciudad con éxito");
+            jtfCiudad.setText("");
         } else {
-            JOptionPane.showMessageDialog(this,"Se agrego la Ciudad");
+            JOptionPane.showMessageDialog(this, "La ciudad ya existe en la lista");
         }
-        AccesoDatos.DirectorioTelefonico.CIUDADES.add(nuevaCiudad);
-        jtfCiudad.setText("");
+    }
     }//GEN-LAST:event_jbGuardarCiudadActionPerformed
 
 
